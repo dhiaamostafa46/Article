@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+/* ─── OFFICIAL CORPORATE THEME (SAIF ALAMARAH) ─── */
+:root {
+  --bg-main: #ffffff;
+  --bg-surface: #f5f5f5; /* Light Gray from official site */
+  --bg-card: #ffffff;
+  
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  
+  /* Official Deep Navy Blue */
+  --accent: #005a8c;
+  --accent-light: #0077b5;
+  --accent-dark: #003d63;
+  
+  /* Official Teal/Cyan Accent */
+  --secondary: #00a8b5; 
+
+  --border-subtle: #e2e8f0;
+}
+
+@theme inline {
+  --color-background: var(--bg-main);
+  --color-surface: var(--bg-surface);
+  --color-card: var(--bg-card);
+  --color-primary: var(--accent);
+  --color-secondary: var(--secondary);
+  --font-arabic: var(--font-cairo);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-cairo), sans-serif;
+  overflow-x: hidden;
+  direction: rtl; /* STRICT RTL ALIGNMENT */
+}
+
+h1, h2, h3, h4, h5, h6 { font-weight: 800; line-height: 1.4; color: var(--accent); }
+
+/* ─── STRUCTURAL COMPANY PROFILE CLASSES ─── */
+.section-padding { padding: 6rem 0; }
+@media (min-width: 768px) { .section-padding { padding: 8rem 0; } }
+
+/* Rigid Corporate Profile Cards */
+.profile-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-right: 4px solid var(--accent); /* Classic profile style right-border */
+  padding: 2rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+.profile-card:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 90, 140, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Sharp Corporate Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+  padding: 1rem 2.5rem;
+  border-radius: 0; /* Sharp corners for corporate look */
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+  letter-spacing: 0.5px;
+}
+.btn-primary:hover {
+  background: var(--accent-dark);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 700;
+  padding: 1rem 2.5rem;
+  border-radius: 0; /* Sharp corners */
+  border: 2px solid var(--accent);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-outline:hover {
+  background: var(--bg-surface);
+}
+
+/* Section Title Blocks */
+.profile-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  border-right: 6px solid var(--secondary);
+  padding-right: 1.5rem;
+}
+.profile-title-block h2 {
+  font-size: 2.5rem;
+  margin: 0;
+  color: var(--accent-dark);
+}
+.profile-title-block p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+}
